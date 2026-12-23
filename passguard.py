@@ -16,7 +16,7 @@ while True:
         for ch in password:
             if ch.isdigit():
                 has_number= True
-            if ch.upper():
+            if ch.isupper():
                 has_capital= True
             if ch in "@!$%":
                 has_special=True
@@ -40,7 +40,7 @@ while True:
         if not has_number:
             print ("add a number.")
 
-        if not has_Capital:
+        if not has_capital:
             print ("add an uppercase letter")
         if not has_special :
             print ("add a sppecial character.eg @")   
