@@ -40,7 +40,7 @@ while True:
         if not has_number:
             print ("add a number.")
 
-        if not has_capital:
+        if not has_Capital:
             print ("add an uppercase letter")
         if not has_special :
             print ("add a sppecial character.eg @")   
