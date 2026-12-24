@@ -1,4 +1,4 @@
-# Python Password Strength Checker 
+# Python PassGuard.py
 
 ## Project Overview
 
