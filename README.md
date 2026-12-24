@@ -41,7 +41,7 @@ A minimum password length of 10 characters is mandatory.
 4. Run:
 
 ```bash
-PassGuard.py
+python PassGuard.py
 ```
 
 5. Enter a sample password when prompted.
