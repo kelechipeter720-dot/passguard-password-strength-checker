@@ -55,3 +55,9 @@ Through this project, I practised Python conditionals, loops, string methods, Bo
 This project is for educational purposes only. Use sample passwords when testing. Never enter, collect or store other people's real passwords.
 
 This tool demonstrates basic password-strength checks and is not a complete password security auditing solution.
+## New Updates
+
+- Warns about common passwords, keyboard sequences, repeated characters and years.
+- Each warning takes away 1 point from the score.
+- Estimates password entropy.
+- Tested with pytest. Run: python -m pytest -v
