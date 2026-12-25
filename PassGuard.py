@@ -83,7 +83,7 @@ def check_keyboard_sequence(password):
     return False
 def check_repeated_characters(password):
     for i in range(len(password) -3):
-        if password[i] == password[i+1] == password[i+2] == password[1+3]:
+        if password[i] == password[i+1] == password[i+2] == password[i+3]:
             return True
     return False   
 def check_year_pattern(password):
