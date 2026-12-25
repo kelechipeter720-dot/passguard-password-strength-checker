@@ -1,6 +1,50 @@
+import requests
+import hashlib
 import getpass
 import math
+from pathlib import Path
+
+def check_pwned_password(password):
+    hashed_password = hashlib.sha1(password.encode()).hexdigest().upper()
+
+    prefix = hashed_password[:5]
+    suffix = hashed_password[5:]
+
+    url = f"https://api.pwnedpasswords.com/range/{prefix}"
+
+    try:
+        response = requests.get(
+            url,
+            headers={
+                "User-Agent": "PassGuard-Password-Checker",
+                "Add-Padding": "true"
+            },
+            timeout=5
+        )
+
+        response.raise_for_status()
+
+        for line in response.text.splitlines():
+            hash_suffix, count = line.split(":")
+
+            if hash_suffix == suffix:
+                return int(count)
+
+        return 0
+
+    except requests.exceptions.Timeout:
+        print("Breach check unavailable: request timed out.")
+        return None
+
+    except requests.exceptions.ConnectionError:
+        print("Breach check unavailable: no internet connection.")
+        return None
+
+    except requests.exceptions.RequestException:
+        print("Breach check unavailable: network error.")
+        return None
 def estimate_entropy(password):
+
     length= len(password)
     pool_size=0
     if any (ch.islower() for ch in password):
@@ -20,7 +64,8 @@ def estimate_entropy(password):
     return entropy 
 def check_common_password(password):
     password = password.lower()
-    with open("common.txt","r") as file:
+    common_file =Path(__file__).with_name("common.txt")
+    with open (common_file, "r") as file:
         common_word = file.read().splitlines()
 
     for word in common_word:
@@ -51,6 +96,15 @@ if __name__ == "__main__":
     while True:
         password=getpass.getpass ("enter your password ")
         risk_score=0
+        breach_count = check_pwned_password(password)
+
+        if breach_count is None:
+            print("Breach check unavailable.")
+        elif breach_count > 0:
+            print(f"Warning: This password appeared in {breach_count} data breaches!")
+            risk_score += 1
+        else:
+            print("No breach detected.")
         is_common =check_common_password(password)
         if is_common:
             print("warning: your password contains a common word.")
@@ -131,5 +185,4 @@ if __name__ == "__main__":
             elif password_strenth ==4:
                 print ("Password is strong")      
                 break
-
 
