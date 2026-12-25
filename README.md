@@ -95,10 +95,16 @@ PassGuard/
 ## Screenshots
 
 ### Breach Detection
-![Breach Detection](screenshots/breach-detected.png)
+![Breach Detection]<img width="1376" height="702" alt="Screenshot 2026-12-24 204812" src="https://github.com/user-attachments/assets/00ee4470-c86d-4421-8d07-6c0a55a7c0e9" />
+<img width="809" height="421" alt="Screenshot 2026-12-24 205042" src="https://github.com/user-attachments/assets/0dee89ae-a614-4542-9921-3412db42a426" />
 
-### No Breach Detected
-![No Breach Detected](screenshots/no-breach-detected.png)
+
+
+
+### No Breach Detected<img width="1066" height="415" alt="Screenshot 2026-12-24 205147" src="https://github.com/user-attachments/assets/a4fc16ac-5f8a-430a-8386-5081897e1082" />
+
+![No Breach Detected](screenshots/no-breach-detected.png)![Uploading Screenshot 2026-12-24 204812.png…]()
+
 
 ### Automated Test Results
 ![Pytest Results](screenshots/pytest-results.png)
